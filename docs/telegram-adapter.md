@@ -10,7 +10,9 @@ It accepts messages only when both the Telegram chat ID and Telegram user ID are
 
 - `/status`: read-only BeastMausBot health.
 - `/feed`: read-only alert feed.
-- Any other slash command: creates a pending proposal and replies that owner review is required.
+- `/pause`, `/deploy`, and `/refund`: create pending proposals and reply that owner review is required.
+- `/help`: safe command guidance.
+- Any other slash command: also creates a pending proposal and replies that owner review is required.
 - Ordinary non-command text: ignored.
 
 It never treats a Telegram message as owner approval. It does not execute bids, messages, deployments, finance, wallet, credential, or agent-mutation actions.
@@ -37,6 +39,27 @@ TELEGRAM_REQUEST_TIMEOUT_MS=12000
 `TELEGRAM_ALLOWED_CHAT_IDS` and `TELEGRAM_ALLOWED_USER_IDS` accept comma-separated values. Both are required. Do not put any of these values in GitHub, browser JavaScript, Vercel `NEXT_PUBLIC_*` variables, or Telegram messages.
 
 The default feed and proposal paths are contracts for the Beast Manager control-plane adapter. If the local OpenMausBot runtime exposes different paths, set the three `OPENMAUSBOT_*_PATH` variables rather than changing the Telegram adapter.
+
+## Register the Telegram command menu
+
+Telegram command menus are registered through the Bot API, using the same result as entering commands through BotFather. After setting `TELEGRAM_BOT_TOKEN` in the local environment, run:
+
+```bash
+pnpm telegram:commands
+```
+
+The script registers and then verifies:
+
+```text
+/status
+/feed
+/pause
+/deploy
+/refund
+/help
+```
+
+The script prints only the command list. It never prints the bot token.
 
 ## Start it
 
