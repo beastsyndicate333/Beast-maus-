@@ -1,0 +1,74 @@
+{
+  "registryId": "beast-manager-linked-systems-v1",
+  "version": 1,
+  "sourceOfTruth": {
+    "architectureProvider": "notion",
+    "architecturePage": {
+      "pageId": "699a01c2-c2cf-83d1-b88f-0109170153d1",
+      "url": "https://app.notion.com/p/699a01c2c2cf83d1b88f0109170153d1",
+      "title": "Complete Dossier — Faculty Appointment & System Architecture",
+      "status": "read-only-source"
+    },
+    "controlPolicyPage": {
+      "pageId": "657a01c2-c2cf-83ff-8fdd-81768da6937e",
+      "url": "https://app.notion.com/p/657a01c2c2cf83ff8fdd81768da6937e",
+      "title": "CEO / Chief of Staff — Approval & Policy Gate Controller",
+      "status": "read-only-source"
+    },
+    "policyImportRule": "Notion prose is documentation; only an explicit machine-readable policy block may enter VALIDATED state, and no import may activate permissions automatically."
+  },
+  "roleSkills": [
+    {
+      "role": "owner_ceo",
+      "skill": "ceo-chief-of-staff-approval-policy-gate-controller-skill",
+      "status": "enabled-by-user",
+      "accessPosture": "read-and-route; no autonomous external or financial execution"
+    },
+    {
+      "role": "opportunity_desk",
+      "skill": "opportunity-desk-read-only-ingestion-scoring-worker-skill",
+      "status": "enabled-by-user",
+      "accessPosture": "read-only research and evidence"
+    },
+    {
+      "role": "delivery_growth",
+      "skill": "delivery-growth-desk-state-tracker-draft-producer-skill",
+      "status": "enabled-by-user",
+      "accessPosture": "tracking and drafts; outbound dispatch requires owner approval"
+    },
+    {
+      "role": "finance",
+      "skill": "finance-desk-tiered-ledger-gated-executor-skill",
+      "status": "enabled-by-user",
+      "accessPosture": "read-only reconciliation; financial mutations require owner approval"
+    },
+    {
+      "role": "platform",
+      "skill": "platform-desk-infrastructure-deployment-controller-skill",
+      "status": "enabled-by-user",
+      "accessPosture": "platform health and scoped administration; no payment or wallet access"
+    }
+  ],
+  "linkedSystems": [
+    {"system": "Notion", "purpose": "architecture, role policy, and GOD-rule source", "credentialValueInRepo": false, "initialMode": "read-only"},
+    {"system": "GitHub", "purpose": "repository, pull request, workflow, and audit source", "credentialValueInRepo": false, "initialMode": "read-only"},
+    {"system": "Vercel", "purpose": "project, deployment, domain, and service health", "credentialValueInRepo": false, "initialMode": "read-only"},
+    {"system": "n8n", "purpose": "scheduled/webhook orchestration and execution monitoring", "credentialValueInRepo": false, "initialMode": "read-only and monitoring"},
+    {"system": "Telegram", "purpose": "incident and approval notifications", "credentialValueInRepo": false, "initialMode": "alert-only"},
+    {"system": "Beast-Maus Bot API", "purpose": "status, recovery proposals, and approval-aware bot requests", "credentialValueInRepo": false, "initialMode": "status and proposal-only"},
+    {"system": "Stripe", "purpose": "sales and reconciliation reporting", "credentialValueInRepo": false, "initialMode": "read-only"},
+    {"system": "Buffer", "purpose": "channel, queue, post, and insight reporting", "credentialValueInRepo": false, "initialMode": "read-only"}
+  ],
+  "activationGates": {
+    "runtimeStates": ["ACTIVE", "PAUSED", "KILLED"],
+    "requiresOwnerApprovalFor": ["external_message", "bid_submission", "content_publish", "deployment", "workflow_mutation", "refund", "payout", "payment_link", "credential_change", "wallet_action"],
+    "unresolvedConfiguration": [
+      {"id": "opportunity-score-threshold", "question": "What score qualifies a lead for recommendation?", "safeDefault": "No automatic recommendation threshold; report score and confidence only."},
+      {"id": "platform-deployment-scope", "question": "Which repositories, Vercel projects, and environments may Platform manage?", "safeDefault": "No deployment mutation; read-only across explicitly named resources only."}
+    ]
+  },
+  "secrets": {
+    "policy": "Secret values remain in provider credential stores or runtime environment variables; this registry stores names, scopes, and statuses only.",
+    "forbiddenInRepository": ["telegram_bot_token", "beast_maus_bot_api_key", "notion_token", "n8n_api_key", "github_token", "vercel_token", "stripe_secret", "wallet_private_key"]
+  }
+}
