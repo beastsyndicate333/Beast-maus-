@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071016" />
+    <meta name="description" content="Private Beast Syndicate Founder Dashboard control plane." />
+    <title>Founder Dashboard · Beast Syndicate</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#overview" aria-label="Founder Dashboard home">
+          <span class="brand-mark">B</span>
+          <span>
+            <strong>FOUNDER DASHBOARD</strong>
+            <small>BEAST SYNDICATE // PRIVATE CONTROL PLANE</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="security-pill"><span class="pulse"></span> SSO PROTECTED</span>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle high contrast theme">◐</button>
+          <button class="avatar" type="button" title="Owner session">TT</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar" aria-label="Primary navigation">
+          <div class="side-label">COMMAND MENU</div>
+          <nav>
+            <button class="nav-item active" data-view="overview"><span>⌂</span> Command centre</button>
+            <button class="nav-item" data-view="approvals"><span>◈</span> Approval queue <b>7</b></button>
+            <button class="nav-item" data-view="agents"><span>✦</span> Agent fleet</button>
+            <button class="nav-item" data-view="opportunities"><span>◎</span> Opportunity desk</button>
+            <button class="nav-item" data-view="delivery"><span>↗</span> Delivery &amp; growth</button>
+            <button class="nav-item" data-view="finance"><span>▣</span> Finance ledger</button>
+            <button class="nav-item" data-view="platform"><span>⌘</span> Platform health</button>
+            <button class="nav-item" data-view="telegram"><span>◉</span> Telegram feed</button>
+          </nav>
+          <div class="side-footer">
+            <div class="kill-switch"><span class="status-dot amber"></span><span><strong>Kill switch</strong><small>Armed · owner only</small></span><button type="button" id="pauseButton">PAUSE</button></div>
+            <div class="policy-lock"><span>⌁</span><span><strong>Policy v1.0</strong><small>Deny by default · audit on</small></span></div>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <section class="view active" id="overview" data-view-panel="overview">
+            <div class="hero-row">
+              <div>
+                <p class="eyebrow">MONDAY // OWNER CONSOLE</p>
+                <h1>Good evening, Tuaana<span class="accent">.</span></h1>
+                <p class="lede">Your agents are reporting. BeastMausBot is the proposed replying and directing layer; you remain the approval actor.</p>
+              </div>
+              <div class="hero-actions">
+                <button class="button button-primary" id="commandButton">＋ Direct BeastMausBot</button>
+                <button class="button button-ghost" data-view-jump="approvals">Review queue <span class="button-count">7</span></button>
+              </div>
+            </div>
+
+            <div class="alert-banner">
+              <span class="alert-icon">!</span>
+              <div><strong>Connection layer not yet live.</strong><span>Dashboard is in safe demo mode. Add the server-side OpenMausBot URL and token before enabling live status or Telegram relay.</span></div>
+              <button class="text-button" id="connectionInfo">View setup</button>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric-card cyan"><div class="metric-top"><span>AGENT FLEET</span><span class="status-dot green"></span></div><strong>4 <em>/ 5</em></strong><small>active desks · 1 waiting for link</small><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="metric-card amber"><div class="metric-top"><span>APPROVAL QUEUE</span><span class="metric-badge">OWNER</span></div><strong>7</strong><small>drafts waiting for your decision</small><div class="queue-bar"><span style="width: 62%"></span></div></article>
+              <article class="metric-card magenta"><div class="metric-top"><span>SCOUT SIGNAL</span><span class="status-dot green"></span></div><strong>43</strong><small>opportunities tracked · evidence only</small><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="metric-card green"><div class="metric-top"><span>SALES LEDGER</span><span class="status-dot muted"></span></div><strong>—</strong><small>no revenue ledger connected</small><button class="mini-link" data-view-jump="finance">Open finance desk →</button></article>
+            </div>
+
+            <div class="content-grid">
+              <section class="panel live-panel">
+                <div class="panel-heading"><div><p class="eyebrow">LIVE SYSTEM MAP</p><h2>What is happening now</h2></div><span class="live-label"><span class="pulse"></span> SIMULATED</span></div>
+                <div class="system-map">
+                  <div class="map-node central"><span class="node-icon">B</span><strong>BEAST MANAGER</strong><small>control plane · owner gate</small></div>
+                  <div class="map-line line-a"></div><div class="map-line line-b"></div><div class="map-line line-c"></div>
+                  <div class="map-node node-one"><span class="node-icon cyan-bg">◎</span><strong>SCOUT</strong><small>43 signals</small></div>
+                  <div class="map-node node-two"><span class="node-icon amber-bg">↗</span><strong>DELIVERY</strong><small>3 drafts</small></div>
+                  <div class="map-node node-three"><span class="node-icon magenta-bg">◉</span><strong>TELEGRAM</strong><small>relay staged</small></div>
+                </div>
+                <div class="activity-list">
+                  <div class="activity-item"><span class="activity-dot cyan-bg"></span><div><strong>Scout Desk</strong> surfaced <b>3 new quests</b><small>12 minutes ago · evidence packet ready</small></div><span class="activity-tag">READ ONLY</span></div>
+                  <div class="activity-item"><span class="activity-dot amber-bg"></span><div><strong>Delivery Desk</strong> prepared a bid draft for <b>Gmail API Automation</b><small>28 minutes ago · owner review required</small></div><span class="activity-tag amber-tag">DRAFT</span></div>
+                  <div class="activity-item"><span class="activity-dot magenta-bg"></span><div><strong>BeastMausBot</strong> heartbeat is <b>awaiting secure origin</b><small>connection seam configured · no outbound calls</small></div><span class="activity-tag">STAGED</span></div>
+                </div>
+              </section>
+
+              <section class="panel approval-panel">
+                <div class="panel-heading"><div><p class="eyebrow">OWNER GATE</p><h2>Needs your call</h2></div><span class="count-chip">7 PENDING</span></div>
+                <div class="approval-list">
+                  <article class="approval-item"><div class="approval-icon cyan-bg">↗</div><div class="approval-copy"><strong>Submit bid draft</strong><span>Gmail API Automation · USD 250–750</span><small>Delivery &amp; Growth · confidence 82%</small></div><button class="approve-button" data-action="review">REVIEW</button></article>
+                  <article class="approval-item"><div class="approval-icon magenta-bg">✎</div><div class="approval-copy"><strong>Publish content draft</strong><span>Taskreaper weekly signal post</span><small>Delivery &amp; Growth · outbound action</small></div><button class="approve-button" data-action="review">REVIEW</button></article>
+                  <article class="approval-item"><div class="approval-icon amber-bg">⌁</div><div class="approval-copy"><strong>Enable Telegram relay</strong><span>BeastMausBot → @BeastSyndicateAI</span><small>Platform · credential change</small></div><button class="approve-button" data-action="review">REVIEW</button></article>
+                </div>
+                <button class="full-link" data-view-jump="approvals">Open complete approval queue <span>→</span></button>
+              </section>
+            </div>
+
+            <div class="lower-grid">
+              <section class="panel role-panel"><div class="panel-heading"><div><p class="eyebrow">LEAST PRIVILEGE</p><h2>Five desks, one gate</h2></div><button class="text-button" data-view-jump="agents">View fleet</button></div><div class="role-grid"><div class="role-chip"><span class="role-dot red"></span><div><strong>CEO / Chief of Staff</strong><small>route · review · pause</small></div><span class="role-state">OWNER</span></div><div class="role-chip"><span class="role-dot cyan-bg"></span><div><strong>Opportunity Desk</strong><small>scout · score · evidence</small></div><span class="role-state">READ</span></div><div class="role-chip"><span class="role-dot amber-bg"></span><div><strong>Delivery &amp; Growth</strong><small>track · draft · propose</small></div><span class="role-state">DRAFT</span></div><div class="role-chip"><span class="role-dot green-bg"></span><div><strong>Finance Desk</strong><small>ledger · reconcile · report</small></div><span class="role-state">READ</span></div><div class="role-chip"><span class="role-dot magenta-bg"></span><div><strong>Platform Desk</strong><small>health · deploy plan · protect</small></div><span class="role-state">SCOPED</span></div></div></section>
+              <section class="panel telegram-panel"><div class="panel-heading"><div><p class="eyebrow">TELEGRAM // ALERT-ONLY</p><h2>Latest feed</h2></div><span class="status-label"><span class="status-dot muted"></span> NOT LINKED</span></div><div class="telegram-message"><span class="telegram-avatar">B</span><div><strong>Beast Vault Bot</strong><small>Secure relay will appear here</small><p>“No live messages are being sent. Connect the server-side relay to begin receiving status updates.”</p></div></div><button class="full-link" data-view-jump="telegram">Open Telegram desk <span>→</span></button></section>
+            </div>
+          </section>
+
+          <section class="view" id="approvals" data-view-panel="approvals"><div class="section-header"><div><p class="eyebrow">OWNER ONLY // ACTIONS STOP HERE</p><h1>Approval queue<span class="accent">.</span></h1><p class="lede">Every external action stays a draft until you approve an explicit envelope.</p></div><span class="big-count">07 <small>pending</small></span></div><div class="wide-panel panel"><div class="filter-row"><button class="filter active">All 7</button><button class="filter">External messages 3</button><button class="filter">Deployments 1</button><button class="filter">Finance 0</button><span class="filter-spacer"></span><span class="audit-note">Audit log active · policy v1.0</span></div><div class="queue-table"><div class="table-head"><span>REQUEST</span><span>OWNER DESK</span><span>RISK</span><span>STATE</span><span></span></div><div class="table-row"><div><strong>Submit Gmail API bid</strong><small>USD 250–750 · client response draft attached</small></div><span>Delivery &amp; Growth</span><span class="risk low">LOW</span><span class="state-pill amber-pill">AWAITING OWNER</span><button class="row-button" data-action="review">Review</button></div><div class="table-row"><div><strong>Enable Telegram alert relay</strong><small>Credential scope: alert-only · no outbound commands</small></div><span>Platform</span><span class="risk medium">MEDIUM</span><span class="state-pill amber-pill">AWAITING OWNER</span><button class="row-button" data-action="review">Review</button></div><div class="table-row"><div><strong>Deploy Founder Dashboard v1</strong><small>Vercel project: founder-dashboard · preview first</small></div><span>Platform</span><span class="risk medium">MEDIUM</span><span class="state-pill amber-pill">AWAITING OWNER</span><button class="row-button" data-action="review">Review</button></div><div class="table-row"><div><strong>Publish Taskreaper content draft</strong><small>Buffer draft · no publish call prepared</small></div><span>Delivery &amp; Growth</span><span class="risk medium">MEDIUM</span><span class="state-pill grey-pill">DRAFT ONLY</span><button class="row-button" data-action="review">Review</button></div></div></div></section>
+          <section class="view" id="agents" data-view-panel="agents"><div class="section-header"><div><p class="eyebrow">AGENT FLEET // HEARTBEAT MONITOR</p><h1>Your system, in formation<span class="accent">.</span></h1><p class="lede">BeastMausBot will coordinate these desks; it cannot approve their actions.</p></div><button class="button button-primary" id="commandButtonAgents">＋ Direct agent</button></div><div class="agent-grid"><article class="agent-card featured"><div class="agent-card-top"><span class="agent-avatar">B</span><span class="status-label"><span class="status-dot amber"></span> STAGED</span></div><h2>BeastMausBot</h2><p>Replying + directing layer</p><div class="agent-meta"><span>Role: Coordinator</span><span>Scope: Status / proposals</span></div><div class="agent-footer"><span>Secure origin required</span><button class="text-button" id="agentConnect">Connection setup →</button></div></article><article class="agent-card"><div class="agent-card-top"><span class="agent-avatar cyan-bg">◎</span><span class="status-label"><span class="status-dot green"></span> REPORTING</span></div><h2>Opportunity Desk</h2><p>Read-only scout + scoring</p><div class="agent-meta"><span>43 signals</span><span>0 outbound actions</span></div><div class="agent-footer"><span>Last run · 12m ago</span><span class="tag">READ ONLY</span></div></article><article class="agent-card"><div class="agent-card-top"><span class="agent-avatar amber-bg">↗</span><span class="status-label"><span class="status-dot green"></span> REPORTING</span></div><h2>Delivery &amp; Growth</h2><p>Drafts + delivery tracker</p><div class="agent-meta"><span>3 drafts</span><span>owner gate on</span></div><div class="agent-footer"><span>Last run · 28m ago</span><span class="tag amber-tag">DRAFTS</span></div></article><article class="agent-card"><div class="agent-card-top"><span class="agent-avatar green-bg">▣</span><span class="status-label"><span class="status-dot muted"></span> WAITING</span></div><h2>Finance Desk</h2><p>Ledger + reconciliation</p><div class="agent-meta"><span>Revenue: —</span><span>no Stripe link</span></div><div class="agent-footer"><span>Read-only by default</span><span class="tag">SAFE</span></div></article><article class="agent-card"><div class="agent-card-top"><span class="agent-avatar magenta-bg">⌘</span><span class="status-label"><span class="status-dot green"></span> REPORTING</span></div><h2>Platform Desk</h2><p>Infrastructure + service health</p><div class="agent-meta"><span>Vercel: ready</span><span>secrets: 0</span></div><div class="agent-footer"><span>Deployment approval required</span><span class="tag magenta-tag">SCOPED</span></div></article></div></section>
+          <section class="view" id="opportunities" data-view-panel="opportunities"><div class="section-header"><div><p class="eyebrow">OPPORTUNITY DESK // EVIDENCE ONLY</p><h1>Signal board<span class="accent">.</span></h1><p class="lede">Scores and evidence help you decide. No bid is submitted from this screen.</p></div><span class="big-count">43 <small>tracked</small></span></div><div class="opportunity-grid"><article class="opportunity-card hot"><div class="opp-top"><span class="signal-label">HIGH FIT</span><span>12m ago</span></div><h2>Gmail API Automation Integration</h2><p>Build OAuth workflow, Gmail sync, and error handling for a growing ops team.</p><div class="opp-footer"><span>USD 250–750 · automation</span><strong>82<small>/100</small></strong></div><button class="button button-ghost full">Open evidence packet</button></article><article class="opportunity-card"><div class="opp-top"><span class="signal-label">RESEARCH</span><span>38m ago</span></div><h2>STEM Research Proposal Development</h2><p>Research and write a funding proposal with clear methodology and impact.</p><div class="opp-footer"><span>INR 600–1500 · research</span><strong>71<small>/100</small></strong></div><button class="button button-ghost full">Open evidence packet</button></article><article class="opportunity-card"><div class="opp-top"><span class="signal-label">DATA</span><span>1h ago</span></div><h2>Excel Book Copy Typing</h2><p>Structured data entry and formatting with a clear delivery tracker.</p><div class="opp-footer"><span>AUD 250–750 · data</span><strong>64<small>/100</small></strong></div><button class="button button-ghost full">Open evidence packet</button></article></div></section>
+          <section class="view" id="delivery" data-view-panel="delivery"><div class="section-header"><div><p class="eyebrow">DELIVERY &amp; GROWTH // DRAFTS</p><h1>Work in motion<span class="accent">.</span></h1><p class="lede">Track delivery, prepare drafts, and route all outbound communication to the owner gate.</p></div><button class="button button-primary" data-action="draft">＋ New draft</button></div><div class="delivery-board"><div class="board-column"><div class="board-heading"><span class="column-dot cyan-bg"></span><strong>IN RESEARCH</strong><span>2</span></div><article class="board-card"><span class="tag">QUEST</span><h3>Import Export Market Research</h3><p>Evidence packet · 9 competing bids</p><div class="board-card-foot"><span>Opportunity Desk</span><span>score 68</span></div></article></div><div class="board-column"><div class="board-heading"><span class="column-dot amber-bg"></span><strong>DRAFT READY</strong><span>3</span></div><article class="board-card highlighted"><span class="tag amber-tag">OWNER REVIEW</span><h3>Gmail API Automation</h3><p>Bid draft · client update draft · no send</p><div class="board-card-foot"><span>USD 250–750</span><button class="text-button" data-action="review">Review →</button></div></article><article class="board-card"><span class="tag amber-tag">OWNER REVIEW</span><h3>Infantiv Brand Strategy</h3><p>Proposal outline · 5 competing bids</p><div class="board-card-foot"><span>INR 12.5k–37.5k</span><span>score 59</span></div></article></div><div class="board-column"><div class="board-heading"><span class="column-dot green-bg"></span><strong>APPROVED / TRACKING</strong><span>0</span></div><div class="empty-state">Nothing moves here until the owner approves an action envelope.</div></div></div></section>
+          <section class="view" id="finance" data-view-panel="finance"><div class="section-header"><div><p class="eyebrow">FINANCE DESK // LEDGER GATE</p><h1>Numbers before moves<span class="accent">.</span></h1><p class="lede">Read-only reconciliation first. Refunds, payouts, payment links, and settings always need your approval.</p></div><span class="status-label"><span class="status-dot muted"></span> NOT CONNECTED</span></div><div class="finance-grid"><article class="finance-stat"><span>NET SALES</span><strong>—</strong><small>Stripe read link not configured</small></article><article class="finance-stat"><span>UNRECONCILED</span><strong>—</strong><small>No ledger source connected</small></article><article class="finance-stat"><span>OWNER GATES</span><strong>4</strong><small>Refund · payout · link · settings</small></article></div><div class="wide-panel panel empty-ledger"><div class="empty-ledger-icon">▣</div><h2>Finance ledger is intentionally quiet</h2><p>Connect Stripe later through a secure credential flow. The Finance Desk will report sales and reconcile records, but it will never see wallet keys or platform secrets.</p><button class="button button-ghost" data-action="connect">Prepare secure connection</button></div></section>
+          <section class="view" id="platform" data-view-panel="platform"><div class="section-header"><div><p class="eyebrow">PLATFORM DESK // SCOPED ADMIN</p><h1>Keep the system alive<span class="accent">.</span></h1><p class="lede">Health, deployments, and connection posture. No payment or wallet authority.</p></div><span class="status-label"><span class="status-dot green"></span> VERCEL READY</span></div><div class="platform-grid"><article class="service-card"><div><span class="service-icon cyan-bg">V</span><div><h2>Founder Dashboard</h2><p>Vercel · SSO protected</p></div></div><span class="service-state green-text">READY</span><small>beast-media.vercel.app · secrets: 0</small></article><article class="service-card"><div><span class="service-icon amber-bg">M</span><div><h2>BeastMausBot origin</h2><p>Cloudflare Tunnel / local runtime</p></div></div><span class="service-state amber-text">PENDING</span><small>OPENMAUSBOT_URL + TOKEN required</small></article><article class="service-card"><div><span class="service-icon magenta-bg">T</span><div><h2>Telegram relay</h2><p>@BeastSyndicateAI · alert-only</p></div></div><span class="service-state grey-text">STAGED</span><small>No message will be sent from demo mode</small></article></div><div class="wide-panel panel architecture-panel"><p class="eyebrow">CONTROL-PLANE ARCHITECTURE</p><div class="architecture-flow"><span>NOTION<br /><small>governance</small></span><b>→</b><span>BEAST MANAGER<br /><small>enforcement</small></span><b>→</b><span>BEASTMAUSBOT<br /><small>route + reply</small></span><b>→</b><span>DESKS<br /><small>scoped work</small></span><b>→</b><span>TELEGRAM<br /><small>alerts</small></span></div></div></section>
+          <section class="view" id="telegram" data-view-panel="telegram"><div class="section-header"><div><p class="eyebrow">TELEGRAM // ALERT-ONLY</p><h1>Messages at the edge<span class="accent">.</span></h1><p class="lede">BeastMausBot can inform you here. Outbound commands remain approval-gated.</p></div><span class="status-label"><span class="status-dot muted"></span> NOT CONNECTED</span></div><div class="telegram-layout"><div class="wide-panel panel feed-panel"><div class="panel-heading"><div><p class="eyebrow">RECENT FEED</p><h2>Awaiting secure relay</h2></div><button class="button button-ghost" data-action="connect">Connect later</button></div><div class="feed-placeholder"><div class="feed-line"><span>—</span><div><strong>FEED</strong><p>The latest Scout, Overwatch, Command Centre, and approval events will appear here once the server-side relay is configured.</p></div></div><div class="feed-line"><span>—</span><div><strong>STATUS</strong><p>Scout: demo · Overwatch: demo · Command centre: demo · Bids left: masked until live</p></div></div><div class="feed-line"><span>—</span><div><strong>SAFE MODE</strong><p>No Telegram message, bot trigger, or external action is sent by this dashboard preview.</p></div></div></div></div><div class="panel telegram-rules"><p class="eyebrow">RELAY RULES</p><h2>What gets through</h2><ul><li><span class="check">✓</span> Status and alert updates</li><li><span class="check">✓</span> Approval proposals</li><li><span class="cross">×</span> Autonomous outbound messages</li><li><span class="cross">×</span> Credential values or tokens</li><li><span class="cross">×</span> Financial mutations</li></ul></div></div></section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button">×</button><span class="modal-kicker">OWNER GATE</span><h2 id="modalTitle">Review before anything leaves</h2><p id="modalBody">This control is wired as a safe interface seam. It will create a proposal record only; it cannot send a message, trigger an agent, deploy code, or mutate money.</p><div class="modal-detail"><span>REQUEST</span><strong id="modalRequest">Draft action</strong><span>STATUS</span><strong class="amber-text">Approval required</strong></div><div class="modal-actions"><button class="button button-ghost" id="modalCancel">Keep as draft</button><button class="button button-primary" id="modalConfirm">Create proposal</button></div></div></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
