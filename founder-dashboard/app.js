@@ -1,10 +1,18 @@
-const state = { activeView: 'overview', highContrast: false };
+const state = {
+  activeView: 'overview',
+  highContrast: false,
+  live: false,
+  currentRequest: 'Control-plane proposal',
+};
+
 const views = [...document.querySelectorAll('[data-view-panel]')];
 const navItems = [...document.querySelectorAll('.nav-item')];
 const modal = document.querySelector('#modal');
 const modalTitle = document.querySelector('#modalTitle');
 const modalBody = document.querySelector('#modalBody');
 const modalRequest = document.querySelector('#modalRequest');
+const connectionBanner = document.querySelector('#connectionBanner');
+const connectionState = document.querySelector('#connectionState');
 
 function showView(viewName) {
   state.activeView = viewName;
@@ -14,13 +22,62 @@ function showView(viewName) {
 }
 
 function openModal(request = 'Control-plane proposal') {
+  state.currentRequest = request;
   modalTitle.textContent = 'Review before anything leaves';
   modalRequest.textContent = request;
-  modalBody.textContent = 'This is a safe interface seam. It will create a proposal record only; it cannot send a message, trigger an agent, deploy code, or mutate money. Live actions remain disabled until the server-side Beast Manager bridge is connected.';
+  modalBody.textContent = state.live
+    ? 'This will create a pending proposal through Beast Manager. It cannot send a message, trigger an agent, deploy code, or mutate money.'
+    : 'This is a safe interface seam. It will create a local proposal-style interaction only while the server-side bridge is unavailable.';
   modal.hidden = false;
 }
 
 function closeModal() { modal.hidden = true; }
+
+async function readStatus() {
+  try {
+    const response = await fetch('/api/control-plane/status', { headers: { accept: 'application/json' }, cache: 'no-store' });
+    const data = await response.json();
+    state.live = response.ok && data.status === 'up';
+    if (state.live) {
+      connectionBanner?.classList.add('connected');
+      if (connectionBanner) connectionBanner.querySelector('strong').textContent = 'BeastMausBot bridge connected.';
+      if (connectionBanner) connectionBanner.querySelector('span').textContent = 'Read-only status is live. Telegram and external actions remain approval-gated.';
+      if (connectionState) connectionState.textContent = 'LINKED · READ ONLY';
+    }
+  } catch {
+    state.live = false;
+  }
+}
+
+async function createProposal() {
+  if (!state.live) {
+    modalTitle.textContent = 'Proposal held safely';
+    modalBody.textContent = 'The bridge is not configured, so this stayed local to the demo shell. No external call was made and no credential was accessed.';
+    document.querySelector('#modalConfirm').textContent = 'Close';
+    document.querySelector('#modalConfirm').onclick = closeModal;
+    return;
+  }
+
+  const response = await fetch('/api/control-plane/proposals', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      proposalType: 'agent_request',
+      source: 'founder_dashboard',
+      target: { agentId: 'beastmausbot' },
+      reason: `Owner requested review: ${state.currentRequest}`,
+      draft: { title: state.currentRequest },
+    }),
+  });
+
+  const data = await response.json().catch(() => ({}));
+  modalTitle.textContent = response.ok ? 'Proposal queued for owner review' : 'Proposal was not queued';
+  modalBody.textContent = response.ok
+    ? `Beast Manager recorded a pending proposal${data.proposal?.proposalId ? ` (${data.proposal.proposalId})` : ''}. Execution remains disabled.`
+    : `The bridge rejected the request safely: ${data.error || 'unknown_error'}.`;
+  document.querySelector('#modalConfirm').textContent = 'Close';
+  document.querySelector('#modalConfirm').onclick = closeModal;
+}
 
 navItems.forEach((item) => item.addEventListener('click', () => showView(item.dataset.view)));
 document.querySelectorAll('[data-view-jump]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.viewJump)));
@@ -33,12 +90,7 @@ document.querySelectorAll('[data-action="connect"]').forEach((button) => button.
 document.querySelectorAll('[data-action="draft"]').forEach((button) => button.addEventListener('click', () => openModal('New delivery draft')));
 document.querySelector('#modalClose')?.addEventListener('click', closeModal);
 document.querySelector('#modalCancel')?.addEventListener('click', closeModal);
-document.querySelector('#modalConfirm')?.addEventListener('click', () => {
-  modalTitle.textContent = 'Proposal held safely';
-  modalBody.textContent = 'The demo shell held this as a draft. No external call was made and no credential was accessed. When the Beast Manager bridge is connected, this action will enter the owner audit queue.';
-  document.querySelector('#modalConfirm').textContent = 'Close';
-  document.querySelector('#modalConfirm').onclick = closeModal;
-});
+document.querySelector('#modalConfirm')?.addEventListener('click', createProposal);
 modal?.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
 
@@ -59,12 +111,12 @@ document.querySelector('#themeToggle')?.addEventListener('click', () => {
   document.body.style.setProperty('--line', state.highContrast ? '#36727b' : '#25414a');
 });
 
-// Future connection seam: production code should call server-side routes only.
-// The browser must never receive OPENMAUSBOT_TOKEN.
+// The browser only calls narrow server-side routes. It never receives OPENMAUSBOT_TOKEN.
 window.BEAST_DASHBOARD = {
-  mode: 'safe-demo',
+  mode: 'safe-demo-with-readonly-bridge',
   controlPlane: 'beast-manager',
   replyingAgent: 'beastmausbot',
   routes: { status: '/api/control-plane/status', proposal: '/api/control-plane/proposals', telegram: '/api/control-plane/telegram' },
-  secrets: ['OPENMAUSBOT_URL', 'OPENMAUSBOT_TOKEN']
 };
+
+readStatus();

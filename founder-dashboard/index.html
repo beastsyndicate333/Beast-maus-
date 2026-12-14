@@ -20,7 +20,7 @@
           </span>
         </a>
         <div class="topbar-actions">
-          <span class="security-pill"><span class="pulse"></span> SSO PROTECTED</span>
+              <span class="security-pill"><span class="pulse"></span> <span id="connectionState">SSO PROTECTED</span></span>
           <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle high contrast theme">◐</button>
           <button class="avatar" type="button" title="Owner session">TT</button>
         </div>
@@ -59,7 +59,7 @@
               </div>
             </div>
 
-            <div class="alert-banner">
+            <div class="alert-banner" id="connectionBanner">
               <span class="alert-icon">!</span>
               <div><strong>Connection layer not yet live.</strong><span>Dashboard is in safe demo mode. Add the server-side OpenMausBot URL and token before enabling live status or Telegram relay.</span></div>
               <button class="text-button" id="connectionInfo">View setup</button>
