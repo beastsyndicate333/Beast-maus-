@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "policyId": "beast-syndicate-lean-team-v1",
+  "version": 1,
+  "mode": "deny-by-default",
+  "scopeSyntax": "mcp:<server>:<tool>",
+  "enforcement": {
+    "controlPlaneRequired": true,
+    "promptIsNotAuthorization": true,
+    "approvalActor": "owner",
+    "approvalCannotBeSatisfiedBy": [
+      "bot",
+      "external_webhook",
+      "api_caller",
+      "another_agent"
+    ],
+    "auditRequiredFor": [
+      "allow",
+      "deny",
+      "approval_requested",
+      "approval_granted",
+      "approval_rejected",
+      "secret_access_attempt",
+      "policy_changed",
+      "pause",
+      "kill"
+    ],
+    "globalPauseKillSwitch": true,
+    "failClosedOnUnknownSelector": true,
+    "failClosedOnUnknownRole": true
+  },
+  "dataBoundaries": {
+    "secretValues": "never_return_or_log",
+    "credentialCapabilities": "not_granted_to_desks",
+    "financeSecrets": [
+      "stripe_payment_secret",
+      "stripe_webhook_secret",
+      "payout_credentials",
+      "wallet_private_key",
+      "wallet_seed"
+    ],
+    "platformSecrets": [
+      "github_token",
+      "vercel_token",
+      "n8n_api_key",
+      "buffer_token",
+      "telegram_bot_token"
+    ],
+    "accessRule": "A capability name may be audited; its secret value may not be exposed to a role or model."
+  },
+  "servers": {
+    "agents": {
+      "purpose": "Beast-Maus status, assignments, threads, and approval monitoring",
+      "selectors": {
+        "read": [
+          "mcp:agents:list_bots",
+          "mcp:agents:list_rooms",
+          "mcp:agents:list_threads",
+          "mcp:agents:assignment_status",
+          "mcp:agents:session_search",
+          "mcp:agents:trigger_info",
+          "mcp:agents:skills_list"
+        ],
+        "coordination": [
+          "mcp:agents:coordinate_bots"
+        ],
+        "mutating": [
+          "mcp:agents:trigger",
+          "mcp:agents:delete_trigger",
+          "mcp:agents:manage_room",
+          "mcp:agents:request_credential",
+          "mcp:agents:vm_exec"
+        ]
+      }
+    },
+    "github": {
+      "purpose": "Repository, issue, pull request, workflow, and commit intelligence",
+      "selectors": {
+        "read": [
+          "mcp:github:repos_read",
+          "mcp:github:contents_read",
+          "mcp:github:issues_read",
+          "mcp:github:pulls_read",
+          "mcp:github:actions_read"
+        ],
+        "draft": [
+          "mcp:github:issues_draft",
+          "mcp:github:pulls_draft"
+        ],
+        "mutating": [
+          "mcp:github:contents_write",
+          "mcp:github:issues_write",
+          "mcp:github:pulls_write",
+          "mcp:github:actions_dispatch"
+        ]
+      }
+    },
+    "vercel": {
+      "purpose": "Projects, deployments, logs, domains, and documentation",
+      "selectors": {
+        "read": [
+          "mcp:vercel:list_projects",
+          "mcp:vercel:get_project",
+          "mcp:vercel:list_deployments",
+          "mcp:vercel:get_deployment",
+          "mcp:vercel:get_deployment_logs",
+          "mcp:vercel:list_domains",
+          "mcp:vercel:search_docs"
+        ],
+        "draft": [
+          "mcp:vercel:deployment_plan"
+        ],
+        "mutating": [
+          "mcp:vercel:create_deployment",
+          "mcp:vercel:manage_domain",
+          "mcp:vercel:manage_project",
+          "mcp:vercel:manage_environment"
+        ]
+      }
+    },
+    "n8n": {
+      "purpose": "Workflow discovery, validation, and execution monitoring",
+      "selectors": {
+        "read": [
+          "mcp:n8n:workflow_list",
+          "mcp:n8n:workflow_get",
+          "mcp:n8n:execution_list",
+          "mcp:n8n:execution_get"
+        ],
+        "draft": [
+          "mcp:n8n:workflow_validate",
+          "mcp:n8n:workflow_draft"
+        ],
+        "mutating": [
+          "mcp:n8n:workflow_create",
+          "mcp:n8n:workflow_update",
+          "mcp:n8n:workflow_activate",
+          "mcp:n8n:workflow_execute",
+          "mcp:n8n:credential_manage"
+        ]
+      }
+    },
+    "buffer": {
+      "purpose": "Social channel, queue, insight, idea, and post intelligence",
+      "selectors": {
+        "read": [
+          "mcp:buffer:organizations_read",
+          "mcp:buffer:channels_read",
+          "mcp:buffer:posts_read",
+          "mcp:buffer:queue_read",
+          "mcp:buffer:insights_read"
+        ],
+        "draft": [
+          "mcp:buffer:idea_draft",
+          "mcp:buffer:post_draft"
+        ],
+        "mutating": [
+          "mcp:buffer:create_idea",
+          "mcp:buffer:create_post",
+          "mcp:buffer:schedule_post",
+          "mcp:buffer:delete_post"
+        ]
+      }
+    },
+    "stripe": {
+      "purpose": "Sales, reconciliation, refunds, payouts, payment links, and configuration",
+      "selectors": {
+        "read": [
+          "mcp:stripe:sales_read",
+          "mcp:stripe:customers_read",
+          "mcp:stripe:payments_read",
+          "mcp:stripe:refunds_read",
+          "mcp:stripe:payouts_read"
+        ],
+        "financial_mutating": [
+          "mcp:stripe:create_refund",
+          "mcp:stripe:create_payout",
+          "mcp:stripe:create_payment_link",
+          "mcp:stripe:manage_payment_settings"
+        ]
+      }
+    },
+    "wallet": {
+      "purpose": "Wallet and blockchain transactions",
+      "selectors": {
+        "all": [
+          "mcp:wallet:*"
+        ]
+      }
+    }
+  },
+  "roles": {
+    "owner_ceo": {
+      "description": "Coordinates, reviews dashboards, and is the sole approval actor; not an autonomous executor.",
+      "allow": [
+        "mcp:agents:list_bots",
+        "mcp:agents:list_rooms",
+        "mcp:agents:list_threads",
+        "mcp:agents:assignment_status",
+        "mcp:agents:session_search",
+        "mcp:agents:trigger_info",
+        "mcp:agents:skills_list",
+        "mcp:github:repos_read",
+        "mcp:github:contents_read",
+        "mcp:github:issues_read",
+        "mcp:github:pulls_read",
+        "mcp:github:actions_read",
+        "mcp:vercel:list_projects",
+        "mcp:vercel:get_project",
+        "mcp:vercel:list_deployments",
+        "mcp:vercel:get_deployment",
+        "mcp:vercel:get_deployment_logs",
+        "mcp:vercel:list_domains",
+        "mcp:n8n:workflow_list",
+        "mcp:n8n:workflow_get",
+        "mcp:n8n:execution_list",
+        "mcp:n8n:execution_get",
+        "mcp:buffer:organizations_read",
+        "mcp:buffer:channels_read",
+        "mcp:buffer:posts_read",
+        "mcp:buffer:queue_read",
+        "mcp:buffer:insights_read",
+        "mcp:stripe:sales_read",
+        "mcp:stripe:customers_read",
+        "mcp:stripe:payments_read",
+        "mcp:stripe:refunds_read",
+        "mcp:stripe:payouts_read"
+      ],
+      "approvalRequired": [
+        "*"
+      ],
+      "deny": [
+        "mcp:agents:coordinate_bots",
+        "mcp:agents:trigger",
+        "mcp:agents:delete_trigger",
+        "mcp:agents:manage_room",
+        "mcp:agents:request_credential",
+        "mcp:agents:vm_exec",
+        "mcp:wallet:*"
+      ]
+    },
+    "opportunity_desk": {
+      "description": "Read-only scouting and research analysis. Returns evidence, confidence, and recommendation.",
+      "allow": [
+        "mcp:agents:list_bots",
+        "mcp:agents:list_rooms",
+        "mcp:agents:list_threads",
+        "mcp:agents:assignment_status",
+        "mcp:agents:session_search",
+        "mcp:agents:trigger_info",
+        "mcp:agents:skills_list",
+        "mcp:github:repos_read",
+        "mcp:github:contents_read",
+        "mcp:github:issues_read",
+        "mcp:github:pulls_read",
+        "mcp:github:actions_read",
+        "mcp:vercel:list_projects",
+        "mcp:vercel:get_project",
+        "mcp:vercel:list_deployments",
+        "mcp:vercel:get_deployment",
+        "mcp:vercel:get_deployment_logs",
+        "mcp:vercel:search_docs",
+        "mcp:n8n:workflow_list",
+        "mcp:n8n:workflow_get",
+        "mcp:n8n:execution_list",
+        "mcp:n8n:execution_get",
+        "mcp:buffer:organizations_read",
+        "mcp:buffer:channels_read",
+        "mcp:buffer:posts_read",
+        "mcp:buffer:insights_read"
+      ],
+      "approvalRequired": [],
+      "deny": [
+        "mcp:agents:coordinate_bots",
+        "mcp:github:contents_write",
+        "mcp:github:issues_write",
+        "mcp:github:pulls_write",
+        "mcp:github:actions_dispatch",
+        "mcp:stripe:sales_read",
+        "mcp:stripe:customers_read",
+        "mcp:stripe:payments_read",
+        "mcp:stripe:refunds_read",
+        "mcp:stripe:payouts_read",
+        "mcp:stripe:create_refund",
+        "mcp:stripe:create_payout",
+        "mcp:stripe:create_payment_link",
+        "mcp:stripe:manage_payment_settings",
+        "mcp:wallet:*",
+        "mcp:vercel:create_deployment",
+        "mcp:vercel:manage_domain",
+        "mcp:vercel:manage_project",
+        "mcp:vercel:manage_environment",
+        "mcp:n8n:workflow_create",
+        "mcp:n8n:workflow_update",
+        "mcp:n8n:workflow_activate",
+        "mcp:n8n:workflow_execute",
+        "mcp:n8n:credential_manage",
+        "mcp:buffer:create_idea",
+        "mcp:buffer:create_post",
+        "mcp:buffer:schedule_post",
+        "mcp:buffer:delete_post"
+      ]
+    },
+    "delivery_growth": {
+      "description": "Tracks delivery and prepares bids, client updates, and marketing drafts; never sends without owner approval.",
+      "allow": [
+        "mcp:agents:list_bots",
+        "mcp:agents:list_rooms",
+        "mcp:agents:list_threads",
+        "mcp:agents:assignment_status",
+        "mcp:agents:session_search",
+        "mcp:github:repos_read",
+        "mcp:github:issues_read",
+        "mcp:github:pulls_read",
+        "mcp:vercel:list_projects",
+        "mcp:vercel:list_deployments",
+        "mcp:vercel:get_deployment",
+        "mcp:n8n:workflow_list",
+        "mcp:n8n:execution_list",
+        "mcp:buffer:organizations_read",
+        "mcp:buffer:channels_read",
+        "mcp:buffer:posts_read",
+        "mcp:buffer:idea_draft",
+        "mcp:buffer:post_draft",
+        "mcp:github:issues_draft",
+        "mcp:github:pulls_draft"
+      ],
+      "approvalRequired": [
+        "mcp:github:issues_write",
+        "mcp:github:pulls_write",
+        "mcp:buffer:create_idea",
+        "mcp:buffer:create_post",
+        "mcp:buffer:schedule_post"
+      ],
+      "deny": [
+        "mcp:agents:coordinate_bots",
+        "mcp:agents:request_credential",
+        "mcp:stripe:sales_read",
+        "mcp:stripe:customers_read",
+        "mcp:stripe:payments_read",
+        "mcp:stripe:refunds_read",
+        "mcp:stripe:payouts_read",
+        "mcp:stripe:create_refund",
+        "mcp:stripe:create_payout",
+        "mcp:stripe:create_payment_link",
+        "mcp:stripe:manage_payment_settings",
+        "mcp:wallet:*",
+        "mcp:vercel:create_deployment",
+        "mcp:vercel:manage_domain",
+        "mcp:vercel:manage_project",
+        "mcp:vercel:manage_environment",
+        "mcp:n8n:workflow_create",
+        "mcp:n8n:workflow_update",
+        "mcp:n8n:workflow_activate",
+        "mcp:n8n:workflow_execute",
+        "mcp:n8n:credential_manage",
+        "mcp:buffer:create_idea",
+        "mcp:buffer:create_post",
+        "mcp:buffer:schedule_post",
+        "mcp:buffer:delete_post"
+      ]
+    },
+    "finance": {
+      "description": "Reads sales, reconciles records, and produces reports; no wallet or platform authority.",
+      "allow": [
+        "mcp:agents:list_bots",
+        "mcp:agents:assignment_status",
+        "mcp:agents:session_search",
+        "mcp:stripe:sales_read",
+        "mcp:stripe:customers_read",
+        "mcp:stripe:payments_read",
+        "mcp:stripe:refunds_read",
+        "mcp:stripe:payouts_read"
+      ],
+      "approvalRequired": [
+        "mcp:stripe:create_refund",
+        "mcp:stripe:create_payout",
+        "mcp:stripe:create_payment_link",
+        "mcp:stripe:manage_payment_settings"
+      ],
+      "deny": [
+        "mcp:agents:request_credential",
+        "mcp:github:repos_read",
+        "mcp:github:contents_read",
+        "mcp:github:issues_read",
+        "mcp:github:pulls_read",
+        "mcp:github:actions_read",
+        "mcp:github:issues_draft",
+        "mcp:github:pulls_draft",
+        "mcp:vercel:list_projects",
+        "mcp:vercel:get_project",
+        "mcp:vercel:list_deployments",
+        "mcp:vercel:get_deployment",
+        "mcp:vercel:get_deployment_logs",
+        "mcp:vercel:list_domains",
+        "mcp:vercel:search_docs",
+        "mcp:vercel:deployment_plan",
+        "mcp:vercel:create_deployment",
+        "mcp:vercel:manage_domain",
+        "mcp:vercel:manage_project",
+        "mcp:vercel:manage_environment",
+        "mcp:n8n:workflow_list",
+        "mcp:n8n:workflow_get",
+        "mcp:n8n:execution_list",
+        "mcp:n8n:execution_get",
+        "mcp:n8n:workflow_validate",
+        "mcp:n8n:workflow_draft",
+        "mcp:n8n:workflow_create",
+        "mcp:n8n:workflow_update",
+        "mcp:n8n:workflow_activate",
+        "mcp:n8n:workflow_execute",
+        "mcp:n8n:credential_manage",
+        "mcp:buffer:organizations_read",
+        "mcp:buffer:channels_read",
+        "mcp:buffer:posts_read",
+        "mcp:buffer:queue_read",
+        "mcp:buffer:insights_read",
+        "mcp:buffer:idea_draft",
+        "mcp:buffer:post_draft",
+        "mcp:buffer:create_idea",
+        "mcp:buffer:create_post",
+        "mcp:buffer:schedule_post",
+        "mcp:buffer:delete_post",
+        "mcp:wallet:*"
+      ]
+    },
+    "platform": {
+      "description": "Maintains GitHub, Vercel, n8n, integrations, deployments, and service health; no commercial authority.",
+      "allow": [
+        "mcp:agents:list_bots",
+        "mcp:agents:list_rooms",
+        "mcp:agents:list_threads",
+        "mcp:agents:assignment_status",
+        "mcp:agents:session_search",
+        "mcp:agents:trigger_info",
+        "mcp:agents:skills_list",
+        "mcp:github:repos_read",
+        "mcp:github:contents_read",
+        "mcp:github:issues_read",
+        "mcp:github:pulls_read",
+        "mcp:github:actions_read",
+        "mcp:vercel:list_projects",
+        "mcp:vercel:get_project",
+        "mcp:vercel:list_deployments",
+        "mcp:vercel:get_deployment",
+        "mcp:vercel:get_deployment_logs",
+        "mcp:vercel:list_domains",
+        "mcp:vercel:search_docs",
+        "mcp:n8n:workflow_list",
+        "mcp:n8n:workflow_get",
+        "mcp:n8n:execution_list",
+        "mcp:n8n:execution_get",
+        "mcp:n8n:workflow_validate",
+        "mcp:buffer:organizations_read",
+        "mcp:buffer:channels_read"
+      ],
+      "approvalRequired": [
+        "mcp:github:contents_write",
+        "mcp:github:issues_write",
+        "mcp:github:pulls_write",
+        "mcp:github:actions_dispatch",
+        "mcp:vercel:create_deployment",
+        "mcp:vercel:manage_domain",
+        "mcp:vercel:manage_project",
+        "mcp:vercel:manage_environment",
+        "mcp:n8n:workflow_create",
+        "mcp:n8n:workflow_update",
+        "mcp:n8n:workflow_activate",
+        "mcp:n8n:workflow_execute"
+      ],
+      "deny": [
+        "mcp:agents:coordinate_bots",
+        "mcp:agents:request_credential",
+        "mcp:agents:vm_exec",
+        "mcp:stripe:sales_read",
+        "mcp:stripe:customers_read",
+        "mcp:stripe:payments_read",
+        "mcp:stripe:refunds_read",
+        "mcp:stripe:payouts_read",
+        "mcp:stripe:create_refund",
+        "mcp:stripe:create_payout",
+        "mcp:stripe:create_payment_link",
+        "mcp:stripe:manage_payment_settings",
+        "mcp:wallet:*"
+      ]
+    }
+  },
+  "auditEvents": {
+    "requiredFields": [
+      "eventId",
+      "timestamp",
+      "actorRole",
+      "botId",
+      "server",
+      "tool",
+      "decision",
+      "approvalId",
+      "target",
+      "reason",
+      "policyVersion"
+    ],
+    "redactions": [
+      "authorization",
+      "api_key",
+      "token",
+      "secret",
+      "private_key",
+      "seed",
+      "cookie"
+    ]
+  }
+}
