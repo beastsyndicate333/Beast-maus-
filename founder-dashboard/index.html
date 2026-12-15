@@ -31,7 +31,7 @@
           <div class="side-label">COMMAND MENU</div>
           <nav>
             <button class="nav-item active" data-view="overview"><span>⌂</span> Command centre</button>
-            <button class="nav-item" data-view="approvals"><span>◈</span> Approval queue <b>7</b></button>
+              <button class="nav-item" data-view="approvals"><span>◈</span> Approval queue <b id="navPendingCount">7</b></button>
             <button class="nav-item" data-view="agents"><span>✦</span> Agent fleet</button>
             <button class="nav-item" data-view="opportunities"><span>◎</span> Opportunity desk</button>
             <button class="nav-item" data-view="delivery"><span>↗</span> Delivery &amp; growth</button>
@@ -65,6 +65,16 @@
               <button class="text-button" id="connectionInfo">View setup</button>
             </div>
 
+            <section class="health-strip panel" aria-labelledby="healthTitle">
+              <div class="health-intro"><p class="eyebrow">CONTROL-PLANE HEALTH</p><h2 id="healthTitle">System health at a glance</h2><p>Read-only telemetry only. A failed check stays unavailable rather than falling back to a guessed state.</p></div>
+              <div class="health-cells">
+                <div class="health-cell"><span class="status-dot amber" id="healthDot"></span><div><strong id="healthStatus">CHECKING</strong><small id="healthRuntime">Waiting for BeastMausBot bridge</small></div></div>
+                <div class="health-cell"><span class="health-key">UPTIME</span><strong id="healthUptime">—</strong></div>
+                <div class="health-cell"><span class="health-key">POLICY</span><strong id="healthPolicy">READ ONLY</strong></div>
+                <div class="health-cell"><span class="health-key">APPROVALS</span><strong><span id="healthPendingCount">7</span> <small>pending</small></strong></div>
+              </div>
+            </section>
+
             <div class="metric-grid">
               <article class="metric-card cyan"><div class="metric-top"><span>AGENT FLEET</span><span class="status-dot green"></span></div><strong>4 <em>/ 5</em></strong><small>active desks · 1 waiting for link</small><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
               <article class="metric-card amber"><div class="metric-top"><span>APPROVAL QUEUE</span><span class="metric-badge">OWNER</span></div><strong>7</strong><small>drafts waiting for your decision</small><div class="queue-bar"><span style="width: 62%"></span></div></article>
@@ -89,7 +99,7 @@
                 </div>
               </section>
 
-              <section class="panel approval-panel">
+              <section class="panel approval-panel priority-panel">
                 <div class="panel-heading"><div><p class="eyebrow">OWNER GATE</p><h2>Needs your call</h2></div><span class="count-chip">7 PENDING</span></div>
                 <div class="approval-list">
                   <article class="approval-item"><div class="approval-icon cyan-bg">↗</div><div class="approval-copy"><strong>Submit bid draft</strong><span>Gmail API Automation · USD 250–750</span><small>Delivery &amp; Growth · confidence 82%</small></div><button class="approve-button" data-action="review">REVIEW</button></article>

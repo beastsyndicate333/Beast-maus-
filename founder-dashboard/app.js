@@ -13,6 +13,26 @@ const modalBody = document.querySelector('#modalBody');
 const modalRequest = document.querySelector('#modalRequest');
 const connectionBanner = document.querySelector('#connectionBanner');
 const connectionState = document.querySelector('#connectionState');
+const healthDot = document.querySelector('#healthDot');
+const healthStatus = document.querySelector('#healthStatus');
+const healthRuntime = document.querySelector('#healthRuntime');
+const healthUptime = document.querySelector('#healthUptime');
+const healthPolicy = document.querySelector('#healthPolicy');
+
+function setHealth({ status = 'UNAVAILABLE', runtime = 'Bridge unavailable', uptime = null, policy = 'READ ONLY', live = false } = {}) {
+  if (healthStatus) healthStatus.textContent = status;
+  if (healthRuntime) healthRuntime.textContent = runtime;
+  if (healthUptime) healthUptime.textContent = typeof uptime === 'number' ? formatUptime(uptime) : '—';
+  if (healthPolicy) healthPolicy.textContent = policy.replaceAll('_', ' ').toUpperCase();
+  healthDot?.classList.remove('green', 'amber', 'muted', 'red');
+  healthDot?.classList.add(live ? 'green' : status === 'CHECKING' ? 'amber' : 'muted');
+}
+
+function formatUptime(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  return hours ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
 
 function showView(viewName) {
   state.activeView = viewName;
@@ -34,10 +54,18 @@ function openModal(request = 'Control-plane proposal') {
 function closeModal() { modal.hidden = true; }
 
 async function readStatus() {
+  setHealth({ status: 'CHECKING', runtime: 'Waiting for BeastMausBot bridge' });
   try {
     const response = await fetch('/api/control-plane/status', { headers: { accept: 'application/json' }, cache: 'no-store' });
     const data = await response.json();
     state.live = response.ok && data.status === 'up';
+    setHealth({
+      status: state.live ? 'OPERATIONAL' : 'DEGRADED',
+      runtime: data.runtime || 'Bridge returned an unavailable state',
+      uptime: data.uptime,
+      policy: data.mode || 'read_only',
+      live: state.live,
+    });
     if (state.live) {
       connectionBanner?.classList.add('connected');
       if (connectionBanner) connectionBanner.querySelector('strong').textContent = 'BeastMausBot bridge connected.';
@@ -46,6 +74,7 @@ async function readStatus() {
     }
   } catch {
     state.live = false;
+    setHealth({ status: 'UNAVAILABLE', runtime: 'No live bridge response' });
   }
 }
 
