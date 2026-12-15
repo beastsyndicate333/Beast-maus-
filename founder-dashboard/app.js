@@ -13,6 +13,7 @@ const modalBody = document.querySelector('#modalBody');
 const modalRequest = document.querySelector('#modalRequest');
 const connectionBanner = document.querySelector('#connectionBanner');
 const connectionState = document.querySelector('#connectionState');
+const connectionMessage = document.querySelector('#connectionMessage');
 const healthDot = document.querySelector('#healthDot');
 const healthStatus = document.querySelector('#healthStatus');
 const healthRuntime = document.querySelector('#healthRuntime');
@@ -69,12 +70,15 @@ async function readStatus() {
     if (state.live) {
       connectionBanner?.classList.add('connected');
       if (connectionBanner) connectionBanner.querySelector('strong').textContent = 'BeastMausBot bridge connected.';
-      if (connectionBanner) connectionBanner.querySelector('span').textContent = 'Read-only status is live. Telegram and external actions remain approval-gated.';
+      if (connectionMessage) connectionMessage.textContent = 'Read-only status is live. Telegram and external actions remain approval-gated.';
       if (connectionState) connectionState.textContent = 'LINKED · READ ONLY';
+    } else if (connectionState) {
+      connectionState.textContent = 'BRIDGE UNAVAILABLE';
     }
   } catch {
     state.live = false;
     setHealth({ status: 'UNAVAILABLE', runtime: 'No live bridge response' });
+    if (connectionState) connectionState.textContent = 'BRIDGE UNAVAILABLE';
   }
 }
 
